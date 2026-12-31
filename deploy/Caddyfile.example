@@ -1,0 +1,16 @@
+fitness.example.com {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+
+	# Optional: only let Anthropic's servers reach the connector endpoints. Al's browser
+	# needs /oauth/authorize, so that is left open. The ranges can change. Check them at
+	# https://platform.claude.com/docs/en/api/ip-addresses
+	#
+	# @outside {
+	# 	path /mcp /oauth/token /oauth/register /.well-known/oauth-*
+	# 	not remote_ip 160.79.104.0/21 153.61.216.0/21
+	# }
+	# respond @outside 403
+
+	reverse_proxy 127.0.0.1:9090
+}

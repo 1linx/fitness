@@ -1,0 +1,56 @@
+{
+  "name": "12-week base",
+  "start_date": "2027-01-04",
+  "weeks": 12,
+  "schedule": {
+    "mon": ["strength_a", "walk"],
+    "tue": ["climb", "walk"],
+    "wed": ["office_walk", "walk"],
+    "thu": ["strength_b", "walk"],
+    "fri": ["walk"],
+    "sat": ["climb", "walk"],
+    "sun": ["long_walk", "checkin"]
+  },
+  "sets_by_week": [
+    { "weeks": [1], "sets": 2, "focus": "Learn the movements" },
+    { "weeks": [2, 3], "sets": 3, "focus": "Turn up twice a week" },
+    { "weeks": [4], "sets": 2, "focus": "Lighter week, measure waist" },
+    { "weeks": [5, 6, 7], "sets": 3, "focus": "Add reps" },
+    { "weeks": [8], "sets": 2, "focus": "Lighter week, measure waist" },
+    { "weeks": [9, 10, 11], "sets": 3, "first_two_exercises_sets": 4, "focus": "Harder versions" },
+    { "weeks": [12], "sets": 2, "strength_sessions": ["strength_a"], "focus": "Repeat baseline test at the weekend, measure waist" }
+  ],
+  "rest_seconds": { "default": 75, "pull_up": 120, "chin_up": 120 },
+  "target_reps_in_reserve": 2,
+  "sessions": {
+    "strength_a": [
+      { "slug": "pull_up", "name": "Pull-ups", "ladder": "pull" },
+      { "slug": "press_up", "name": "Press-ups", "reps": [8, 15], "easier": "Hands on a worktop or stair", "harder": "Feet on a step" },
+      { "slug": "split_squat", "name": "Split squat", "reps": [8, 12], "per_side": true, "easier": "Hold a door frame", "harder": "Loaded rucksack" },
+      { "slug": "single_leg_bridge", "name": "Single-leg glute bridge", "reps": [10, 15], "per_side": true, "easier": "Both feet down", "harder": "Shoulders on the sofa" },
+      { "slug": "front_plank", "name": "Front plank", "seconds": [30, 60], "easier": "Knees down", "harder": "Slow shoulder taps" }
+    ],
+    "strength_b": [
+      { "slug": "chin_up", "name": "Chin-ups", "ladder": "pull" },
+      { "slug": "pike_press_up", "name": "Pike press-ups", "reps": [6, 12], "easier": "Hands on a step", "harder": "Feet on a step" },
+      { "slug": "step_up", "name": "Step-ups", "reps": [10, 15], "per_side": true, "easier": "Lower step", "harder": "Loaded rucksack" },
+      { "slug": "single_leg_deadlift", "name": "Single-leg deadlift", "reps": [8, 12], "per_side": true, "easier": "Fingertips on a wall", "harder": "Loaded rucksack" },
+      { "slug": "hanging_knee_raise", "name": "Hanging knee raises", "reps": [8, 15], "easier": "Lying knee raises", "harder": "Slower, legs straighter" }
+    ],
+    "test": [
+      { "slug": "pull_up", "measure": "max_reps" },
+      { "slug": "press_up", "measure": "max_reps" },
+      { "slug": "dead_hang", "measure": "seconds" },
+      { "slug": "front_plank", "measure": "seconds", "cap": 90 },
+      { "slug": "split_squat", "measure": "max_reps", "per_side": true, "cap": 20 }
+    ]
+  },
+  "ladders": {
+    "pull": [
+      { "best": [0, 0], "do": "3 slow lowers of 3 to 5 seconds, stepping up from a chair" },
+      { "best": [1, 3], "do": "1 full rep, then 2 slow lowers" },
+      { "best": [4, 7], "do": "About half your best set" },
+      { "best": [8, null], "do": "Best set minus 3. At 12, add a light rucksack" }
+    ]
+  }
+}

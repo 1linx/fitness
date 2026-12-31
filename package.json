@@ -1,0 +1,50 @@
+{
+	"name": "fitness",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "node --env-file=.env build/index.js",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"owner": "node --env-file-if-exists=.env scripts/owner.ts",
+		"backup": "node --env-file-if-exists=.env scripts/backup.ts",
+		"icons": "node scripts/icons.ts"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "^1.25.0",
+		"@modelcontextprotocol/server": "^2.6.0",
+		"@node-oauth/oauth2-server": "^5.3.1",
+		"@node-rs/argon2": "^2.2.2",
+		"better-sqlite3": "^13.2.0",
+		"fflate": "^0.8.4",
+		"sharp": "^0.35.6",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@modelcontextprotocol/client": "^2.6.0",
+		"@playwright/test": "^1.66.1",
+		"@sveltejs/adapter-node": "^6.0.8",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/node": "^24.19.5",
+		"idb": "^8.0.4",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	}
+}
