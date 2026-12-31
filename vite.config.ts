@@ -31,6 +31,7 @@ export default defineConfig({
 			}
 		})
 	],
+	server: { port: 3050, strictPort: true },
 	test: {
 		include: ['tests/unit/**/*.test.ts'],
 		environment: 'node',

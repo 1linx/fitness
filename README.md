@@ -11,13 +11,13 @@ Needs Node 22.18 or later.
 ```sh
 npm install
 npm run owner      # sets the password; run again to change it
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:3050
 ```
 
 The database is created and migrated on first use, in `data/`. The service worker only runs in a production build, so to try offline use:
 
 ```sh
-cp .env.example .env   # set ORIGIN=http://localhost:9090, and local DATABASE_PATH and PHOTO_DIR
+cp .env.example .env   # set ORIGIN=http://localhost:3050, and local DATABASE_PATH and PHOTO_DIR
 npm run owner && npm run build && npm run preview
 ```
 
@@ -34,21 +34,21 @@ The browser suites can run side by side: `E2E_PORT=4201 npx playwright test app`
 ## Put it on the server
 
 1. Point a domain at the server and add `deploy/Caddyfile.example` to the Caddyfile.
-2. On the server, make the data folders outside the app folder, and create `.env` in the app folder from `.env.example`:
+2. On the server, make the data folders outside the app folder, and create `/home/apps/fitness/.env` from `.env.example`:
 
    ```sh
    sudo mkdir -p /var/lib/fitness /var/backups/fitness
    sudo chown "$USER" /var/lib/fitness /var/backups/fitness
-   chmod 600 .env
+   chmod 600 /home/apps/fitness/.env
    ```
 
 3. From your own machine, build and send it. The server never runs a build:
 
    ```sh
-   scripts/deploy.sh user@server /home/user/apps/fitness
+   scripts/deploy.sh user@server /home/apps/fitness
    ```
 
-4. On the server, in the app folder: `npm run owner`
+4. On the server: `cd /home/apps/fitness && npm run owner`
 
 `ORIGIN` must match the public address exactly. If sign-in fails with "Cross-site request refused", check that first.
 
@@ -59,7 +59,7 @@ Migrations run when the app starts. Take a backup before a release that adds one
 `npm run backup` makes a consistent copy of the database with SQLite's online backup, checks it, copies new photos, then sends it all to `BACKUP_REMOTE` with [rclone](https://rclone.org). Scaleway Object Storage works as an rclone S3 remote.
 
 ```cron
-15 3 * * * cd /home/user/apps/fitness && npm run backup >> /var/backups/fitness/backup.log 2>&1
+15 3 * * * cd /home/apps/fitness && npm run backup >> /var/backups/fitness/backup.log 2>&1
 ```
 
 If `BACKUP_REMOTE` is empty the local copy is still made, but the command exits with code 2 because nothing left the machine. Backups hold private data, so use a private bucket.

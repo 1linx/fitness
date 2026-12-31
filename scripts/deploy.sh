@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds here, then sends the result to the server, so the server never needs memory for a build.
-#   scripts/deploy.sh user@server /home/user/apps/fitness
+#   scripts/deploy.sh user@server /home/apps/fitness
 set -eu
 [ $# -eq 2 ] || { echo "Usage: $0 <ssh host> <folder on the server>" >&2; exit 1; }
 host=$1; dir=$2

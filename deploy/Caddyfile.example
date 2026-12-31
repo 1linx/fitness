@@ -12,5 +12,5 @@ fitness.example.com {
 	# }
 	# respond @outside 403
 
-	reverse_proxy 127.0.0.1:9090
+	reverse_proxy 127.0.0.1:3050
 }
